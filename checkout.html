@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Secure Checkout | GigGift Elite</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <style>
+        :root {
+            --bg-dark: #050505;
+            --primary-glow: #6366f1;
+            --secondary-glow: #ec4899;
+            --glass: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --text-main: #ffffff;
+            --text-dim: #94a3b8;
+        }
+
+        body { 
+            font-family: 'Space Grotesk', sans-serif; 
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+        }
+
+        .blob {
+            position: fixed;
+            width: 400px; height: 400px;
+            background: var(--secondary-glow);
+            filter: blur(150px);
+            border-radius: 50%;
+            opacity: 0.05;
+            z-index: -1;
+            bottom: 5%; right: 5%;
+        }
+
+        /* --- CHECKOUT CARD --- */
+        .checkout-container {
+            margin-top: 50px;
+            margin-bottom: 50px;
+        }
+
+        .glass-card {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            backdrop-filter: blur(20px);
+            padding: 40px;
+        }
+
+        .form-label { color: var(--text-dim); font-weight: 500; font-size: 0.9rem; }
+
+        .elite-input {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            color: white;
+            padding: 12px 15px;
+            transition: 0.3s;
+        }
+
+        .elite-input:focus {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--primary-glow);
+            box-shadow: 0 0 15px rgba(99, 102, 241, 0.2);
+            color: white;
+            outline: none;
+        }
+
+        /* --- ORDER SUMMARY --- */
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .total-box {
+            background: linear-gradient(90deg, rgba(99, 102, 241, 0.1), transparent);
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 4px solid var(--primary-glow);
+        }
+
+        .btn-confirm {
+            background: linear-gradient(45deg, var(--primary-glow), var(--secondary-glow));
+            color: white; border: none; border-radius: 15px;
+            padding: 18px; font-weight: 700; font-size: 1.1rem;
+            width: 100%; transition: 0.4s;
+            margin-top: 20px;
+            box-shadow: 0 10px 25px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-confirm:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px var(--primary-glow);
+            color: white;
+        }
+
+        .secure-badge {
+            font-size: 0.8rem;
+            color: #22c55e;
+            text-align: center;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="blob"></div>
+
+<nav class="navbar navbar-dark py-4">
+    <div class="container justify-content-center">
+        <a class="navbar-brand fw-bold fs-3" href="index.html">
+            GIG<span style="color: var(--primary-glow);">GIFT</span> VAULT
+        </a>
+    </div>
+</nav>
+
+<div class="container checkout-container">
+    <div class="row g-5">
+        
+        <div class="col-lg-7">
+            <div class="glass-card">
+                <h3 class="fw-bold mb-4"><i class="fa-solid fa-truck-fast me-2 text-primary"></i> Shipping Manifest</h3>
+                <form id="checkoutForm">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" id="custName" class="form-control elite-input" placeholder="John Doe" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Phone Number</label>
+                            <input type="tel" id="custPhone" class="form-control elite-input" placeholder="+91 XXXX-XXXXXX" required>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Detailed Address</label>
+                            <textarea id="custAddress" class="form-control elite-input" rows="3" placeholder="Apartment, Street, City..." required></textarea>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Postal Code</label>
+                            <input type="text" id="custZip" class="form-control elite-input" placeholder="XXXXXX">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Gift Message (Optional)</label>
+                            <input type="text" id="custMsg" class="form-control elite-input" placeholder="Happy Birthday!">
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="glass-card">
+                <h4 class="fw-bold mb-4">Order Summary</h4>
+                
+                <div id="orderItems">
+                    <div class="summary-item">
+                        <div>
+                            <p class="mb-0 fw-bold">Pro Wireless Gen-2</p>
+                            <small class="text-dim">Quantity: 1</small>
+                        </div>
+                        <p class="fw-bold">$120.00</p>
+                    </div>
+                </div>
+
+                <div class="summary-item border-0">
+                    <p class="text-dim">Shipping</p>
+                    <p class="text-success">FREE</p>
+                </div>
+
+                <div class="total-box d-flex justify-content-between align-items-center mt-3">
+                    <h5 class="mb-0 fw-bold">Total Payable</h5>
+                    <h4 class="mb-0 fw-bold" style="color: var(--primary-glow);">$120.00</h4>
+                </div>
+
+                <button class="btn-confirm" onclick="processOrder()">
+                    CONFIRM & SEND ORDER <i class="fa-brands fa-whatsapp ms-2"></i>
+                </button>
+
+                <div class="secure-badge">
+                    <i class="fa-solid fa-shield-check"></i> End-to-End Encrypted Checkout
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    function processOrder() {
+        // Form ki values nikalna
+        const name = document.getElementById('custName').value;
+        const phone = document.getElementById('custPhone').value;
+        const address = document.getElementById('custAddress').value;
+        const zip = document.getElementById('custZip').value;
+        const msg = document.getElementById('custMsg').value || "No message";
+
+        if(!name || !phone || !address) {
+            Swal.fire({
+                icon: 'error',
+                title: 'Missing Intel',
+                text: 'Please fill all required fields!',
+                background: '#111',
+                color: '#fff'
+            });
+            return;
+        }
+
+        // WhatsApp Message Format karna
+        const whatsappNumber = "yournumber"; // Apna WhatsApp Number yahan daalein
+        const message = `*--- NEW ELITE ORDER ---*%0A` +
+                        `*Customer:* ${name}%0A` +
+                        `*Phone:* ${phone}%0A` +
+                        `*Address:* ${address}, ${zip}%0A` +
+                        `*Message:* ${msg}%0A` +
+                        `--------------------------%0A` +
+                        `*Product:* Pro Wireless Gen-2%0A` +
+                        `*Total:* $120.00`;
+
+        Swal.fire({
+            title: 'Securing Connection...',
+            text: 'Redirecting to secure terminal',
+            timer: 2000,
+            showConfirmButton: false,
+            background: '#111',
+            color: '#fff',
+            didOpen: () => { Swal.showLoading(); }
+        }).then(() => {
+            window.location.href = `https://wa.me/${whatsappNumber}?text=${message}`;
+        });
+    }
+</script>
+
+</body>
+</html>

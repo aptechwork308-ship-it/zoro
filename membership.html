@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Elite Access | GigGift Vault</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-dark: #050505;
+            --primary-glow: #6366f1;
+            --secondary-glow: #ec4899;
+            --glass: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --text-main: #ffffff;
+            --text-dim: #94a3b8;
+        }
+
+        body { 
+            font-family: 'Space Grotesk', sans-serif; 
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        /* Same Moving Glow as Index */
+        .blob {
+            position: fixed;
+            width: 500px; height: 500px;
+            background: var(--primary-glow);
+            filter: blur(150px);
+            border-radius: 50%;
+            opacity: 0.1;
+            z-index: -1;
+            top: 30%; left: 50%;
+            transform: translate(-50%, -50%);
+            animation: move 15s infinite alternate;
+        }
+        @keyframes move { from { transform: translate(-40%, -40%); } to { transform: translate(-60%, -60%); } }
+
+        /* --- MEMBERSHIP CARD --- */
+        .membership-card {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 40px;
+            padding: 60px 40px;
+            text-align: center;
+            backdrop-filter: blur(25px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            margin-top: 50px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Card ke andar ek light line */
+        .membership-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary-glow), var(--secondary-glow), transparent);
+        }
+
+        .tier-title {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            background: linear-gradient(to right, #fff, var(--primary-glow), var(--secondary-glow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+        }
+
+        .feature-item {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--glass-border);
+            padding: 20px;
+            border-radius: 20px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: 0.3s;
+        }
+        .feature-item:hover {
+            border-color: var(--primary-glow);
+            background: rgba(99, 102, 241, 0.05);
+            transform: translateX(10px);
+        }
+        .feature-item i { color: var(--secondary-glow); font-size: 1.2rem; }
+
+        .price-section {
+            margin: 40px 0;
+        }
+        .price-val { font-size: 3.5rem; font-weight: 700; color: #fff; }
+        .price-sub { color: var(--text-dim); font-size: 1rem; }
+
+        .btn-elite-join {
+            background: linear-gradient(45deg, var(--primary-glow), var(--secondary-glow));
+            color: white; border: none; border-radius: 20px;
+            padding: 20px 50px; font-weight: 700; font-size: 1.2rem;
+            text-transform: uppercase; width: 100%;
+            max-width: 400px;
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.4);
+            transition: 0.4s;
+        }
+        .btn-elite-join:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 45px var(--primary-glow);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+<div class="blob"></div>
+
+<nav class="navbar navbar-dark py-4">
+    <div class="container justify-content-center">
+        <a class="navbar-brand fw-bold fs-3" href="index.html">
+            GIG<span style="color: var(--primary-glow);">GIFT</span> VAULT
+        </a>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="membership-card">
+                <div class="mb-4">
+                    <i class="fa-solid fa-bolt-lightning" style="font-size: 3rem; color: var(--secondary-glow); filter: drop-shadow(0 0 10px var(--secondary-glow));"></i>
+                </div>
+                
+                <h1 class="tier-title">ULTIMATE ACCESS</h1>
+                <p class="text-dim fs-5 mb-5">Unlocking the next level of gifting for elite members.</p>
+                
+                <div class="text-start">
+                    <div class="feature-item">
+                        <i class="fa-solid fa-microchip"></i>
+                        <span>Early Access to Tech Drops & Prototypes.</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fa-solid fa-ghost"></i>
+                        <span>Secret "Ghost" Collection visibility.</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fa-solid fa-truck-ramp-box"></i>
+                        <span>Zero-Cost Priority Stealth Shipping.</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fa-solid fa-headset"></i>
+                        <span>Personal 24/7 Gifting Agent.</span>
+                    </div>
+                </div>
+
+                <div class="price-section">
+                    <span class="price-val">$49</span>
+                    <span class="price-sub">/ PER YEAR</span>
+                </div>
+
+                <button class="btn-elite-join">
+                    UPGRADE TO ELITE <i class="fa-solid fa-arrow-right ms-2"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
